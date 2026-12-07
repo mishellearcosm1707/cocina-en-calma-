@@ -202,3 +202,9 @@ Big Idea: "Desinflama tu abdomen y recupera tu ropa favorita sin volver a pesar 
 - Prueba de Hotmart: 5 eventos recibidos, hottok aceptado, todos "ignorado" (producto de prueba != 8261248) = allowlist OK. Compra real de punta a punta NO probada: la usuaria eligio dejarla para antes del lanzamiento.
 - ⚠️ Supabase free pausa el proyecto tras ~7 dias sin uso (ocurrio 2026-11-17, restaurado). Antes de vender: Supabase Pro o aviso periodico que lo mantenga activo.
 - Pendientes: Resend+dominio propio (luego recordarle subir la guia a Hotmart), hosting comercial (Vercel Hobby), DPA Supabase/Vercel, fotos (267 recetas), revisor visual de pantallas del dinero, compra real de prueba.
+
+## Dominio y mantenimiento (2026-12-07)
+- Dominio cocina-en-calma.com (Namecheap, auto-renovación, vence 2027-11-17) conectado a Vercel; webhook de Hotmart apunta ahí.
+- Consulta diaria /api/mantener-activa (vercel.json) contra la pausa de Supabase gratis; falta confirmar que el cron corra solo.
+- Next.js 16.5.1 (0 vulnerabilidades en npm audit). Comprobado: tsc, lint, 7 pruebas, build y respuestas de páginas; sin revisión visual; versión desplegada no confirmada en el panel de Vercel.
+- Siguiente: Resend + plantilla de acceso en español; luego recordar subir la guía a Hotmart.
