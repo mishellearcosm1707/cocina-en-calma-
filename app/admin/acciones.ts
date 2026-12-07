@@ -5,6 +5,7 @@ import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { auditar, exigirAdmin } from '@/lib/admin/acceso';
+import { enviarCorreoDeAcceso } from '@/lib/enviar-acceso';
 
 // Toda acción manual del panel: 1) verifica admin en el servidor, 2) valida lo que llega, 3) actúa, 4) deja auditoría.
 
@@ -40,7 +41,9 @@ export async function agregarUsuario(_: Resultado | null, f: FormData): Promise<
   if (error) return { ok: false, mensaje: 'No se pudo guardar. Inténtalo de nuevo.' };
   await auditar(admin, previo ? 'reactivar_acceso_manual' : 'agregar_acceso_manual', email);
   revalidatePath('/admin/usuarios');
-  return { ok: true, mensaje: `Listo: ${email} ya tiene acceso. Puede entrar pidiendo su enlace en la pantalla de acceso.` };
+  const envio = await enviarCorreoDeAcceso(email, nombre).catch(() => 'fallo' as const);
+  const aviso = envio === 'enviado' ? 'Le enviamos su correo de acceso.' : 'No se le envió correo: puede entrar pidiendo su enlace en la pantalla de acceso.';
+  return { ok: true, mensaje: `Listo: ${email} ya tiene acceso. ${aviso}` };
 }
 
 /** Activa, desactiva o marca como reembolsado un acceso. */

@@ -1,6 +1,6 @@
 # Política de Privacidad — Cocina en Calma
 
-**Versión 1.0 · Última actualización: 6 de noviembre de 2026**
+**Versión 1.1 · Última actualización: 7 de diciembre de 2026**
 
 Esta política explica, en palabras simples, qué datos tuyos usamos, para qué, con quién los compartimos y cómo puedes controlarlos. Cocina en Calma trata **datos de salud**, que son sensibles, así que los cuidamos con más reglas.
 
@@ -38,6 +38,7 @@ Contacto para todo lo relacionado con tus datos: **conexiondigital_hub@outlook.c
 |---|---|---|---|
 | **Supabase** | Base de datos, acceso a tu cuenta y envío del enlace de entrada a tu correo | Cuenta, datos de salud, elecciones, permisos | Estados Unidos (región us-east-1) |
 | **Vercel** | Alojamiento de la app | Datos técnicos de la conexión | Estados Unidos y otras regiones |
+| **Resend** | Envío de los correos de acceso a tu cuenta | Tu correo, tu nombre y el contenido del correo | Estados Unidos |
 | **Hotmart** | Cobro, comprobantes y reembolsos | Tu nombre, correo y datos de pago (los gestiona Hotmart bajo su propia política) | Brasil y otros países |
 
 Si cambiamos de proveedor o sumamos uno nuevo, actualizaremos esta lista **antes** de que reciba tus datos y te avisaremos si el cambio es importante. Podemos entregar datos a una autoridad si la ley lo exige.

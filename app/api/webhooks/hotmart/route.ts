@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { enviarCorreoDeAcceso } from '@/lib/enviar-acceso';
 import { estadoDeEvento, estadoDeVenta, extraer, hottokValido, type EventoHotmart } from '@/lib/hotmart';
 
 type Resultado = 'aplicado' | 'duplicado' | 'ignorado' | 'no_autorizado' | 'error';
@@ -67,6 +68,8 @@ export async function POST(request: Request) {
 
   try {
     await aplicar(db, { ...d, email, transaccion }, estado, estadoVenta);
+    // El correo sale una vez por compra (solo en APPROVED). Si falla, se responde 500 y Hotmart reintenta.
+    if (evento === 'PURCHASE_APPROVED') await enviarCorreoDeAcceso(email, d.nombre);
   } catch (e) {
     // Se libera el evento para que el reintento de Hotmart pueda aplicarse.
     await db.from('eventos_hotmart').delete().match({ transaccion, evento });
