@@ -208,3 +208,9 @@ Big Idea: "Desinflama tu abdomen y recupera tu ropa favorita sin volver a pesar 
 - Consulta diaria /api/mantener-activa (vercel.json) contra la pausa de Supabase gratis; falta confirmar que el cron corra solo.
 - Next.js 16.5.1 (0 vulnerabilidades en npm audit). Comprobado: tsc, lint, 7 pruebas, build y respuestas de páginas; sin revisión visual; versión desplegada no confirmada en el panel de Vercel.
 - Siguiente: Resend + plantilla de acceso en español; luego recordar subir la guía a Hotmart.
+
+## Correos (2026-12-09)
+- Resend: tx.cocina-en-calma.com Verificado; RESEND_API_KEY en Vercel. Remitente acceso@tx.cocina-en-calma.com.
+- Correo de acceso (lib/correo-acceso.ts, lib/enviar-acceso.ts) probado con acceso manual: llego y el enlace entro. Falta confirmar bandeja/spam y probarlo con compra real.
+- Pendiente: correo de "entrar" en espanol (SMTP de Resend en Supabase + supabase/templates/acceso.html), secuencia de primera semana.
+- La cuenta de prueba conexiondigital_hub@outlook.com tiene acceso manual activo (se puede desactivar en el panel).
