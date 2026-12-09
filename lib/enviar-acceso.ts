@@ -18,11 +18,12 @@ export async function enviarCorreoDeAcceso(email: string, nombre?: string): Prom
   const { data, error } = await supabaseAdmin().auth.admin.generateLink({
     type: 'magiclink',
     email,
-    options: { redirectTo: `${SITIO}/auth/entrar` },
   });
-  if (error || !data.properties?.action_link) throw new Error('no se pudo crear el enlace de acceso');
+  if (error || !data.properties?.hashed_token) throw new Error('no se pudo crear el enlace de acceso');
 
-  const correo = correoDeAcceso({ nombre, enlace: data.properties.action_link, sitio: SITIO, soporte: CORREO_LEGAL });
+  // Enlace a nuestro dominio (no al de Supabase): ver app/auth/confirmar.
+  const enlace = `${SITIO}/auth/confirmar#token_hash=${data.properties.hashed_token}&type=${data.properties.verification_type}`;
+  const correo = correoDeAcceso({ nombre, enlace, sitio: SITIO, soporte: CORREO_LEGAL });
   const respuesta = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
