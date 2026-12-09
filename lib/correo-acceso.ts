@@ -18,7 +18,7 @@ export function correoDeAcceso(d: { nombre?: string; enlace: string; sitio: stri
   <h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;">Tu Menú Calma ya te espera</h1>
   <p style="font-size:16px;line-height:1.5;">${escapar(saludo)}</p>
   <p style="font-size:16px;line-height:1.5;">Tu compra quedó confirmada. Entra y deja resuelto qué cocinar hoy, sin pesar ni contar.</p>
-  <p style="margin:24px 0;"><a href="${escapar(d.enlace)}" style="background:#4F6F2B;color:#FDFBF6;padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;display:inline-block;">Entrar a mi app</a></p>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0;"><tr><td align="center" bgcolor="#4F6F2B" style="background:#4F6F2B;border-radius:12px;padding:16px 32px;"><a href="${escapar(d.enlace)}" style="color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:18px;font-family:Arial,Helvetica,sans-serif;display:inline-block;"><span style="color:#FFFFFF;">Entrar a mi app</span></a></td></tr></table>
   <p style="font-size:14px;line-height:1.5;color:#6B6F62;">El botón funciona una sola vez y vence pronto. Si ya no sirve, pide otro en <a href="${escapar(login)}" style="color:#4F6F2B;">${escapar(login.replace('https://', ''))}</a> con este mismo correo.</p>
   <p style="font-size:14px;line-height:1.5;color:#6B6F62;">¿No puedes entrar? Escríbenos a ${escapar(d.soporte)}.</p>
 </div></body></html>`;

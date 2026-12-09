@@ -16,7 +16,8 @@ export default function Confirmar() {
     setEstado('entrando');
     const datos = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     const token = datos.get('token_hash');
-    const tipo = datos.get('type') === 'signup' ? 'signup' : 'magiclink';
+    const pedido = datos.get('type');
+    const tipo = pedido === 'signup' || pedido === 'email' ? pedido : 'magiclink';
     if (!token) return setEstado('fallo');
     const { error } = await supabaseNavegador().auth.verifyOtp({ token_hash: token, type: tipo });
     if (error) return setEstado('fallo');
